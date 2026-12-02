@@ -11,3 +11,19 @@ No requiere dependencias externas ni compilación. Solo se necesita un navegador
    ```bash
    git clone <url-del-repositorio>
    cd ttaa-2026
+
+  
+# De qué trata el juego
+ El sistema es un simulador de estrategia política y gestión de recursos por turnos ambientado en Arrakis (el planeta desértico de la saga Dune). El jugador asume el rol del consejo de gobierno de un sietch (una comunidad subterránea oculta) del pueblo nativo Fremen, que lucha por sobrevivir en medio de una disputa de poder entre potencias externas.
+
+## El ciclo de juego
+
+El objetivo es sostener la comunidad durante 10 turnos sin que colapse su estabilidad interna (si la estabilidad llega a 0, estalla una Rebelión y la partida termina inmediatamente en derrota):
+
+1. Consumo vital al iniciar el turno: Cada turno consume automáticamente 5 unidades de agua y 4 de alimentos. Si el sietch no alcanza a cubrir alguno de estos recursos, pierde 10 puntos de estabilidad por cada déficit.
+
+2. Acontecimiento político o social: En cada turno ocurre un dilema obligatorio (refugiados, ofertas de soborno, disputas internas por el agua, patrullas imperiales, alianzas) con dos alternativas (A o B). Si una alternativa exige gastar recursos que el sietch no tiene, queda bloqueada.
+
+3. Misión opcional (máximo 1 por turno): Tras resolver el acontecimiento, el consejo puede enviar una misión de Exploración, Abastecimiento o Negociación eligiendo una postura (Precavida, Equilibrada o Audaz). A diferencia de otros juegos, no hay azar: el resultado se calcula mediante una fórmula matemática determinista basada en la estabilidad actual, la relación diplomática con el actor involucrado y la dificultad.
+
+4. Diplomacia y desenlaces: La comunidad mantiene relaciones (-100 a +100) con cuatro actores (Casa Harkonnen, Casa Atreides, Imperio y otras Comunidades Fremen), que se muestran siempre ordenados de menor a mayor. Al completar el turno 10, se evalúan múltiples condiciones simultáneas para determinar el final alcanzado (Autonomía consolidada, Comunidad próspera, Sietch bajo influencia externa o Comunidad debilitada).
