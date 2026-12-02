@@ -62,10 +62,13 @@ export const tieneRecursosSuficientes = (recursosActuales, efectos) => {
   const costos = obtenerCostos(efectos);
   return costos.every(([clave, valor]) => {
     // Solo validamos recursos físicos (agua, alimentos, especia, poblacion)
-    if (clave in recursosActuales) {
+    const recursosFisicos = ['agua', 'alimentos', 'especia', 'poblacion'];
+  return costos.every(([clave, valor]) => {
+    if (recursosFisicos.includes(clave)) {
       return recursosActuales[clave] + valor >= 0;
     }
     return true;
+    });
   });
 };
 
