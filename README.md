@@ -9,9 +9,10 @@ No requiere dependencias externas ni compilación. Solo se necesita un navegador
 ### Ejecución local
 1. Clonar el repositorio:
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/Boytex/ttaa-2026.git
    cd ttaa-2026
 
+2. Para correrlo lo recomendable es utilizar la extension de VS "Live Server" 
   
 # De qué trata el juego
  El sistema es un simulador de estrategia política y gestión de recursos por turnos ambientado en Arrakis (el planeta desértico de la saga Dune). El jugador asume el rol del consejo de gobierno de un sietch (una comunidad subterránea oculta) del pueblo nativo Fremen, que lucha por sobrevivir en medio de una disputa de poder entre potencias externas.
