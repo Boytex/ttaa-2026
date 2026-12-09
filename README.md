@@ -28,3 +28,145 @@ El objetivo es sostener la comunidad durante 10 turnos sin que colapse su estabi
 3. Misión opcional (máximo 1 por turno): Tras resolver el acontecimiento, el consejo puede enviar una misión de Exploración, Abastecimiento o Negociación eligiendo una postura (Precavida, Equilibrada o Audaz). A diferencia de otros juegos, no hay azar: el resultado se calcula mediante una fórmula matemática determinista basada en la estabilidad actual, la relación diplomática con el actor involucrado y la dificultad.
 
 4. Diplomacia y desenlaces: La comunidad mantiene relaciones (-100 a +100) con cuatro actores (Casa Harkonnen, Casa Atreides, Imperio y otras Comunidades Fremen), que se muestran siempre ordenados de menor a mayor. Al completar el turno 10, se evalúan múltiples condiciones simultáneas para determinar el final alcanzado (Autonomía consolidada, Comunidad próspera, Sietch bajo influencia externa o Comunidad debilitada).
+
+5. ## Diagrama de Clases UML
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Simulador {
+        -Sietch sietch
+        -Acontecimiento[] acontecimientos
+        -number turnoActual
+        -number turnosCompletados
+        -boolean acontecimientoResuelto
+        -boolean misionRealizadaEnTurno
+        -boolean finalizado
+        -RegistroHistorial[] historial
+        +reiniciar() void
+        +obtenerEstado() Object
+        +resolverAcontecimiento(clave) void
+        +omitirAcontecimientoSinRecursos() void
+        +ejecutarMision(tipoMision, tipoEstrategia, actor) ResultadoMision
+        +avanzarTurno() void
+        +obtenerInformeFinal() Object
+    }
+
+    class Sietch {
+        -#recursos: RecursosSietch
+        -#relaciones: RelacionesPoliticas
+        -#estadoSocial: EstadoComunidad
+        +consumirRecursosDeTurno() Object
+        +aplicarModificadores(modificadores) void
+        +puedeCostear(efectos) boolean
+        +obtenerRelacion(actor) number
+        +obtenerActoresOrdenados() InfoActor[]
+        +estaEnRebelion() boolean
+    }
+
+    class Acontecimiento {
+        +number turno
+        +string titulo
+        +string descripcion
+        +AlternativaAcontecimiento opcionA
+        +AlternativaAcontecimiento opcionB
+        +evaluarAlternativas(sietch) Object[]
+        +tieneAlternativaValida(sietch) boolean
+        +obtenerAlternativa(clave) AlternativaAcontecimiento
+    }
+
+    class EstadoComunidad {
+        <<abstract>>
+        +string nombre
+        +modificadorCapacidad(tipoMision) number
+        +puedeEjecutarMision(tipoMision) boolean
+        +multiplicadorPenalizacion() number
+    }
+
+    class Cohesionada {
+        +modificadorCapacidad(tipoMision) number
+    }
+
+    class Tensionada {
+        +modificadorCapacidad(tipoMision) number
+    }
+
+    class EnCrisis {
+        +puedeEjecutarMision(tipoMision) boolean
+        +multiplicadorPenalizacion() number
+    }
+
+    class Rebelion {
+        +puedeEjecutarMision() boolean
+    }
+
+    class Mision {
+        <<abstract>>
+        +string nombre
+        +number dificultad
+        +Modificadores costo
+        +puedeEjecutarse(sietch, actor) Object
+        +ejecutar(sietch, estrategia, actor) ResultadoMision
+        #validarCondicionParticular(sietch, actor)* Object
+        #obtenerRelacionRelevante(sietch, actor)* number
+        #obtenerRecompensaBase(actor)* Modificadores
+        #obtenerPenalizacionBase(actor)* Modificadores
+    }
+
+    class Exploracion {
+        #validarCondicionParticular(sietch) Object
+        #obtenerRelacionRelevante(sietch) number
+        #obtenerRecompensaBase() Modificadores
+        #obtenerPenalizacionBase() Modificadores
+    }
+
+    class Abastecimiento {
+        #validarCondicionParticular(sietch) Object
+        #obtenerRelacionRelevante(sietch) number
+        #obtenerRecompensaBase() Modificadores
+        #obtenerPenalizacionBase() Modificadores
+    }
+
+    class Negociacion {
+        #validarCondicionParticular(sietch, actor) Object
+        #obtenerRelacionRelevante(sietch, actor) number
+        #obtenerRecompensaBase(actor) Modificadores
+        #obtenerPenalizacionBase(actor) Modificadores
+    }
+
+    class Estrategia {
+        <<abstract>>
+        +string nombre
+        +number modCapacidad
+        +number modDificultad
+        +Function escalarRecompensa
+        +Function escalarPenalizacion
+    }
+
+    class Precavida
+    class Equilibrada
+    class Audaz
+
+    Simulador "1" *-- "1" Sietch : administra
+    Simulador "1" *-- "10" Acontecimiento : procesa
+    Simulador ..> Mision : instancia y ejecuta
+    Simulador ..> Estrategia : instancia
+
+    Sietch "1" o-- "1" EstadoComunidad : delega comportamiento
+
+    EstadoComunidad <|-- Cohesionada
+    EstadoComunidad <|-- Tensionada
+    EstadoComunidad <|-- EnCrisis
+    EstadoComunidad <|-- Rebelion
+
+    Mision <|-- Exploracion
+    Mision <|-- Abastecimiento
+    Mision <|-- Negociacion
+    Mision ..> Estrategia : usa
+    Mision ..> Sietch : modifica
+
+    Estrategia <|-- Precavida
+    Estrategia <|-- Equilibrada
+    Estrategia <|-- Audaz
+```
